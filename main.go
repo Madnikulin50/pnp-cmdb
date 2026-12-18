@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/madnikulin50/lowcode/agents/cmdb/agent"
-	"github.com/madnikulin50/lowcode/agents/cmdb/api"
-	"github.com/madnikulin50/lowcode/agents/sdk"
+	"github.com/madnikulin50/pnp-cmdb/agent"
+	"github.com/madnikulin50/pnp-cmdb/api"
+	"github.com/madnikulin50/pnp-agent-sdk"
 )
 
 //go:embed web/dist/*

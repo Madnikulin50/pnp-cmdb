@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/madnikulin50/lowcode/agents/sdk"
+	"github.com/madnikulin50/pnp-agent-sdk"
 )
 
 type Agent struct {

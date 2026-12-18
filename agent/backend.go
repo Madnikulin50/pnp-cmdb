@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/madnikulin50/lowcode/agents/sdk"
+	"github.com/madnikulin50/pnp-agent-sdk"
 )
 
 func (s *ScanStatus) Envelope(kind sdk.EventKind, recordID, namespaceID string, items []Device) *sdk.Envelope {

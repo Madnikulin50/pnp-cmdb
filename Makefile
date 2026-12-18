@@ -1,7 +1,7 @@
 AGENT := cmdb
 BIN   := cmdb-agent
 
-include ../Makefile.inc
+include Makefile.inc
 
 .PHONY: all web clean
 
