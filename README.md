@@ -22,3 +22,8 @@ docker run --rm --cap-add NET_RAW --cap-add NET_ADMIN \
 ## Релиз
 
 Пуш тега `vX.Y.Z` → GitHub Actions публикует образ в Docker Hub.
+
+## Changelog
+
+### 1.0.1
+- Release drill: проверка независимого релизного пайплайна (specs/006-agents-external-repos, T027).
