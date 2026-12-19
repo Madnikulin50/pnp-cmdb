@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="cmdb (debug)" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="pnp-cmdb" />
+    <working_directory value="$PROJECT_DIR$" />
+    <parameters value="--listen=:8085 --api=$LOWCODE_API$/compose" />
+    <envs>
+    <env name="LOWCODE_API" value="http://localhost:3333" />
+    <env name="AGENT_SHARED_SECRET" value="" />
+    <env name="TOKEN" value="" />
+    </envs>
+    <kind value="PACKAGE" />
+    <package value="github.com/madnikulin50/pnp-cmdb" />
+    <directory value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>
