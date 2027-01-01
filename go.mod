@@ -7,7 +7,7 @@ require (
 	github.com/go-ldap/ldap/v3 v3.4.14
 	github.com/google/uuid v1.6.0
 	github.com/hirochachacha/go-smb2 v1.1.0
-	github.com/madnikulin50/pnp-agent-sdk v1.0.0
+	github.com/madnikulin50/pnp-agent-sdk v1.1.0
 	github.com/mark3labs/mcp-go v0.57.0
 	modernc.org/sqlite v1.54.0
 )

@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
+	sdk "github.com/madnikulin50/pnp-agent-sdk"
 	"github.com/madnikulin50/pnp-cmdb/agent"
 )
 
@@ -18,16 +19,18 @@ func New(ag *agent.Agent) *Handler {
 }
 
 func (h *Handler) Mount(r chi.Router) {
-	r.Post("/scan", h.startScan)
+	leaseMW := sdk.RequireLicenseLease(sdk.LeaseOptionsFromEnv("cmdb"), "cmdb")
+	r.With(leaseMW).Post("/scan", h.startScan)
 	r.Get("/scans", h.listScans)
 	r.Get("/scans/{scanID}", h.getScan)
 	r.Get("/scans/{scanID}/devices", h.getScanDevices)
 	r.Get("/devices", h.listDevices)
 	r.Get("/devices/{recordID}", h.getDevice)
-	r.Delete("/devices/{recordID}", h.deleteDevice)
-	r.Post("/modules/ensure", h.ensureModule)
+	r.With(leaseMW).Delete("/devices/{recordID}", h.deleteDevice)
+	r.With(leaseMW).Post("/modules/ensure", h.ensureModule)
 	r.Get("/debug/db", h.debugDB)
 	r.Get("/debug/network", h.debugNetwork)
+	sdk.MountLicenseLeaseProbe(r, "/license-lease/verify", sdk.LeaseOptionsFromEnv("cmdb"), "cmdb")
 }
 
 func (h *Handler) startScan(w http.ResponseWriter, r *http.Request) {
